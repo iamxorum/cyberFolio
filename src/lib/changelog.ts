@@ -14,6 +14,14 @@ export interface Release {
 // Newest first. Add a release here when the version is bumped.
 export const releases: Release[] = [
   {
+    version: '1.7.5',
+    date: '2026-12-07',
+    changes: [
+      'About: the profile card age is now a live UPTIME clock down to the millisecond (T+25y 120d 14h03m27s.482), which decrypts in after the boot screen',
+      'About: with reduced motion or calm mode the clock updates once a second without milliseconds, and screen readers hear the age in years',
+    ],
+  },
+  {
     version: '1.7.4',
     date: '2026-11-01',
     changes: [
