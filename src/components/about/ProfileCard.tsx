@@ -1,15 +1,13 @@
 import Image from 'next/image';
 import Reveal from '@/components/Reveal';
 import { siteConfig, hobbies, isPersonalHobby } from '@/config';
-import { useProfileAge } from '@/hooks/useProfileAge';
+import LiveAge from '@/components/about/LiveAge';
 
 interface ProfileCardProps {
   userId: string;
 }
 
 export default function ProfileCard({ userId }: ProfileCardProps) {
-  const age = useProfileAge();
-
   return (
     <Reveal draw className="bg-[var(--terminal-surface)] border border-[var(--terminal-border)] rounded p-1 overflow-hidden group">
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/10 to-transparent h-[20%] w-full animate-scan pointer-events-none z-10 opacity-30"></div>
@@ -33,8 +31,8 @@ export default function ProfileCard({ userId }: ProfileCardProps) {
         </div>
         <div className="space-y-1.5 sm:space-y-2 text-xs sm:text-sm font-mono">
           <div className="flex items-center justify-between border-b border-[var(--terminal-border)] pb-1.5">
-            <span className="text-[var(--terminal-text-dim)]">AGE_DAYS:</span>
-            <span className="text-[var(--terminal-text)]">{age || '--'}</span>
+            <span className="text-[var(--terminal-text-dim)]">UPTIME:</span>
+            <LiveAge />
           </div>
           <div className="flex items-center justify-between border-b border-[var(--terminal-border)] pb-1.5">
             <span className="text-[var(--terminal-text-dim)]">LOCATION:</span>

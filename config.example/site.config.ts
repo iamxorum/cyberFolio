@@ -102,7 +102,7 @@ export const siteConfig: SiteConfig = {
     ],
   },
 
-  systemVersion: 'v1.7.4',
+  systemVersion: 'v1.7.5',
 
   favicon: '/assets/favicon.png',
   appIcons: {

@@ -2,6 +2,11 @@
 
 Generated from `src/lib/changelog.ts` by `npm run changelog`. Do not edit by hand.
 
+## 1.7.5 (2026-12-07)
+
+- About: the profile card age is now a live UPTIME clock down to the millisecond (T+25y 120d 14h03m27s.482), which decrypts in after the boot screen
+- About: with reduced motion or calm mode the clock updates once a second without milliseconds, and screen readers hear the age in years
+
 ## 1.7.4 (2026-11-01)
 
 - App icons (home screen and web app) are now set in site.config.ts instead of fixed files
