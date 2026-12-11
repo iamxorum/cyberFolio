@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { siteConfig, contentConfig } from '@/config';
 import { eventProps } from '@/lib/track';
+import { getStatusColorStyles } from '@/lib/project-status';
 import TrustBadges from './TrustBadges';
 import ScrambleText from './ScrambleText';
 import { useSpotlight } from '@/hooks/useSpotlight';
@@ -9,6 +10,7 @@ import { useParallax } from '@/hooks/useParallax';
 import { useMagnetic } from '@/hooks/useMagnetic';
 
 export default function HeroSection() {
+  const statusStyles = getStatusColorStyles(siteConfig.statusColor);
   const handleSpotlight = useSpotlight<HTMLDivElement>();
   const gridLayerRef = useParallax<HTMLDivElement>();
   const primaryCtaRef = useMagnetic<HTMLAnchorElement>();
@@ -36,7 +38,7 @@ export default function HeroSection() {
             <div className="w-3 h-3 rounded-full bg-green-500/80 border border-green-400 shadow-[0_0_8px_rgba(34,197,94,0.6)] hover:brightness-125 transition"></div>
           </div>
           {siteConfig.status && (
-            <div className="animate-reveal inline-flex items-center gap-2 self-start rounded border border-green-500/30 bg-green-500/10 px-3 py-1 text-xs sm:text-xs font-mono font-bold uppercase tracking-widest text-green-400 z-10">
+            <div className={`animate-reveal inline-flex items-center gap-2 self-start rounded border ${statusStyles.border} ${statusStyles.bg} px-3 py-1 text-xs sm:text-xs font-mono font-bold uppercase tracking-widest ${statusStyles.text} z-10`}>
               {siteConfig.status}
             </div>
           )}

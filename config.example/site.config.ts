@@ -38,6 +38,8 @@ export interface SiteConfig {
   role: string;
   /** Availability line in the hero and on the profile card. */
   status: string;
+  /** Colour of the status badge, same presets as a project's `statusColor`. Defaults to green. */
+  statusColor?: 'green' | 'yellow' | 'blue' | 'orange' | 'red';
   /** Path under `public/`, e.g. /assets/profile.jpg. */
   profileImage: string;
   social: {
@@ -73,6 +75,7 @@ export const siteConfig: SiteConfig = {
   location: 'Your Location',
   role: 'Your Role',
   status: 'Available for opportunities',
+  statusColor: 'green',
   profileImage: '/assets/profile.jpg',
 
   social: {
