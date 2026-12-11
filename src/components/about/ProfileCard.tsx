@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Reveal from '@/components/Reveal';
 import { siteConfig, hobbies, isPersonalHobby } from '@/config';
 import LiveAge from '@/components/about/LiveAge';
+import { getStatusColorStyles } from '@/lib/project-status';
 
 interface ProfileCardProps {
   userId: string;
@@ -44,7 +45,7 @@ export default function ProfileCard({ userId }: ProfileCardProps) {
           </div>
           <div className="flex items-center justify-between border-b border-[var(--terminal-border)] pb-1.5">
             <span className="text-[var(--terminal-text-dim)]">STATUS:</span>
-            <span className="text-green-400">{siteConfig.status}</span>
+            <span className={getStatusColorStyles(siteConfig.statusColor).text}>{siteConfig.status}</span>
           </div>
           <div className="pt-1">
             <div className="text-[var(--terminal-text-dim)] mb-1.5">INTERESTED:</div>
