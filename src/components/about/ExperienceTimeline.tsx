@@ -1,12 +1,13 @@
 import { experience } from '@/config';
 import { STAGGER_STEP_MS } from '@/lib/motion';
 import Reveal from '@/components/Reveal';
-import { formatDuration, formatTotalDuration, isOngoingEnd } from '@/lib/cv-helpers';
+import { formatDuration, formatTotalDuration, getPeriodStatus, isOngoingEnd } from '@/lib/cv-helpers';
 import ExperienceDescription from './ExperienceDescription';
 
 function getDateRange(exp: (typeof experience)[number]): string {
-  const isOngoing = isOngoingEnd(exp.endDate);
-  if (isOngoing) return `${exp.startDate} - Present`;
+  if (isOngoingEnd(exp.endDate)) {
+    return getPeriodStatus(exp.startDate, exp.endDate) === 'upcoming' ? `Starts ${exp.startDate}` : `${exp.startDate} - Present`;
+  }
   return exp.startDate === exp.endDate ? exp.startDate : `${exp.startDate} - ${exp.endDate}`;
 }
 
@@ -23,7 +24,9 @@ export default function ExperienceTimeline() {
       </h2>
       <div className="space-y-3 font-mono text-sm">
         {[...experience].reverse().map((exp, index) => {
-          const isOngoing = isOngoingEnd(exp.endDate);
+          const status = getPeriodStatus(exp.startDate, exp.endDate);
+          const isOngoing = status === 'current';
+          const isUpcoming = status === 'upcoming';
           const dateRange = getDateRange(exp);
           const duration = formatDuration(exp.startDate, exp.endDate);
 
@@ -40,7 +43,7 @@ export default function ExperienceTimeline() {
                 )}
               </div>
               <div className={`hidden sm:block w-px self-stretch relative transition-colors ${isOngoing ? 'bg-primary' : 'bg-[var(--terminal-border)] group-hover:bg-primary'}`}>
-                <div className={`absolute top-1.5 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full transition-colors ${isOngoing ? 'bg-primary shadow-[0_0_4px_rgba(var(--terminal-accent-rgb),0.6)]' : 'bg-[var(--terminal-bg)] border border-[var(--terminal-border)] group-hover:border-primary group-hover:bg-primary'}`}></div>
+                <div className={`absolute top-1.5 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full transition-colors ${isOngoing ? 'bg-primary shadow-[0_0_4px_rgba(var(--terminal-accent-rgb),0.6)]' : `bg-[var(--terminal-bg)] border ${isUpcoming ? 'border-dashed' : ''} border-[var(--terminal-border)] group-hover:border-primary group-hover:bg-primary`}`}></div>
               </div>
               <div className="w-full sm:flex-1 pb-2 min-w-0">
                 <div className="flex items-start justify-between gap-2 mb-1">
@@ -57,6 +60,9 @@ export default function ExperienceTimeline() {
                     </span>
                     {isOngoing && (
                       <span className="text-xs px-1.5 py-0.5 rounded border border-primary text-primary font-mono tracking-wider">CURRENT</span>
+                    )}
+                    {isUpcoming && (
+                      <span className="text-xs px-1.5 py-0.5 rounded border border-dashed border-[var(--terminal-border)] text-[var(--terminal-text-dim)] font-mono tracking-wider">UPCOMING</span>
                     )}
                   </div>
                 </div>

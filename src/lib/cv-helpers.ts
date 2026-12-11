@@ -59,9 +59,10 @@ const shortDate = (date: string) => date.replace(/\b[A-Z][a-z]{2,8}\b/g, (month)
 /** No end date, "ongoing" or "Present" all mean the period is still running. */
 export const isOngoingEnd = (endDate?: string): boolean => !endDate || /^(ongoing|present)$/i.test(endDate.trim());
 
-/** A period that may still be running: no end date reads as "Present". */
+/** A period that may still be running: no end date reads as "Present", and one that has not begun yet reads "Starting …". */
 export const formatDateRange = (startDate: string, endDate?: string): string => {
   const isOngoing = isOngoingEnd(endDate);
+  if (isOngoing && getPeriodStatus(startDate, endDate) === 'upcoming') return `Starting ${shortDate(startDate)}`;
   return `${shortDate(startDate)} – ${isOngoing ? 'Present' : shortDate(endDate ?? '')}`;
 };
 
@@ -143,15 +144,37 @@ const parseMonthYear = (value: string): { year: number; month: number } | null =
   return { year: Number(year[1]), month: monthIdx === -1 ? 0 : monthIdx };
 };
 
+const monthIndexOf = (value: string): number | null => {
+  const parsed = parseMonthYear(value);
+  return parsed ? parsed.year * 12 + parsed.month : null;
+};
+
+const currentMonthIndex = (now: Date = new Date()): number => now.getFullYear() * 12 + now.getMonth();
+
+export type PeriodStatus = 'past' | 'current' | 'upcoming';
+
+/**
+ * Where a period sits relative to today, by month: `upcoming` if it starts after this month,
+ * `current` if it has started and is ongoing or ends this month or later, otherwise `past`.
+ * Lets a role starting next year sit in the config without reading as "Present" until it begins.
+ */
+export const getPeriodStatus = (startDate: string, endDate?: string, now: Date = new Date()): PeriodStatus => {
+  const today = currentMonthIndex(now);
+  const start = monthIndexOf(startDate);
+  if (start !== null && start > today) return 'upcoming';
+  if (isOngoingEnd(endDate)) return 'current';
+  const end = monthIndexOf(endDate ?? '');
+  return end !== null && end >= today ? 'current' : 'past';
+};
+
+/** Months the period has actually run so far: ends are capped at this month, and periods not yet begun give null. */
 const toMonthIndex = (startDate: string, endDate?: string): [number, number] | null => {
-  const start = parseMonthYear(startDate);
-  if (!start) return null;
-  const isOngoing = isOngoingEnd(endDate);
-  const now = new Date();
-  const end = isOngoing ? { year: now.getFullYear(), month: now.getMonth() } : parseMonthYear(endDate ?? '');
-  if (!end) return null;
-  const from = start.year * 12 + start.month;
-  const to = end.year * 12 + end.month;
+  const from = monthIndexOf(startDate);
+  if (from === null) return null;
+  const today = currentMonthIndex();
+  const end = isOngoingEnd(endDate) ? today : monthIndexOf(endDate ?? '');
+  if (end === null) return null;
+  const to = Math.min(end, today);
   return to >= from ? [from, to] : null;
 };
 
