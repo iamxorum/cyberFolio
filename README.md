@@ -7,7 +7,7 @@
 
 A terminal-themed personal portfolio built with Next.js 16, TypeScript and Tailwind CSS 4. All content comes from typed config files and MDX posts, so the same code serves any person's site.
 
-**Live demo: [iamxorum.ro](https://iamxorum.ro)**, the author's own site running this code.
+**Live demo: [iamxorum.ro](https://iamxorum.ro)**, my own site running this code.
 
 ![The home page: a 3D threat globe with live firewall bans, a country ranking and a host log](./docs/assets/home.webp)
 
