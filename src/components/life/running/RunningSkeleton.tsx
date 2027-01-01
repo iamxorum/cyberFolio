@@ -1,5 +1,4 @@
 import Bone from '../Skeleton';
-import SectionTitle from './SectionTitle';
 import { panel } from './styles';
 
 function BonePanel({ className = '', body }: { className?: string; body: string }) {
@@ -13,8 +12,7 @@ function BonePanel({ className = '', body }: { className?: string; body: string 
 
 export default function RunningSkeleton() {
   return (
-    <section id="running" aria-busy="true" aria-label="Loading running data" className="flex flex-col gap-6 sm:gap-8 font-mono scroll-mt-20">
-      <SectionTitle />
+    <div role="status" aria-label="Loading running data" className="flex flex-col gap-6 sm:gap-8">
       <div className="flex flex-col lg:flex-row gap-3 sm:gap-4">
         <BonePanel className="lg:w-2/3" body="h-36" />
         <BonePanel className="lg:w-1/3" body="h-36" />
@@ -24,6 +22,6 @@ export default function RunningSkeleton() {
         <BonePanel className="lg:w-1/3" body="h-36" />
       </div>
       <BonePanel body="h-32" />
-    </section>
+    </div>
   );
 }

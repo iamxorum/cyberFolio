@@ -1,15 +1,15 @@
 'use client';
 
 import { use } from 'react';
+import { SiStrava } from 'react-icons/si';
 import type { RunningData } from '@/lib/strava';
-import { formatRelativeTime } from '@/lib/format-time';
 import Reveal from '@/components/Reveal';
+import FeedFooter from '../FeedFooter';
 import PersonalBests from './PersonalBests';
 import RecentRuns from './RecentRuns';
 import RunGroup from './RunGroup';
 import RunHeatmap from './RunHeatmap';
 import RunRecordsPanel from './RunRecordsPanel';
-import SectionTitle from './SectionTitle';
 import TotalsPanel from './TotalsPanel';
 import WeekPanel from './WeekPanel';
 import WeekdayHabit from './WeekdayHabit';
@@ -23,20 +23,15 @@ export default function RunningSection({ running }: { running: Promise<RunningDa
 
   if (!data) {
     return (
-      <section id="running" className="flex flex-col gap-4 font-mono scroll-mt-20">
-        <SectionTitle />
-        <div className={`${panel} flex items-center gap-3 text-xs sm:text-sm text-[var(--terminal-text-muted)]`}>
-          <span aria-hidden="true" className="material-symbols-outlined text-[var(--terminal-text-dim)]">cloud_off</span>
-          STRAVA_FEED_OFFLINE: activity data is unavailable right now.
-        </div>
-      </section>
+      <div className={`${panel} flex items-center gap-3 text-xs sm:text-sm text-[var(--terminal-text-muted)]`}>
+        <span aria-hidden="true" className="material-symbols-outlined text-[var(--terminal-text-dim)]">cloud_off</span>
+        STRAVA_FEED_OFFLINE: activity data is unavailable right now.
+      </div>
     );
   }
 
   return (
-    <section id="running" className="flex flex-col gap-6 sm:gap-8 font-mono scroll-mt-20">
-      <SectionTitle profileUrl={data.profileUrl} />
-
+    <div className="flex flex-col gap-6 sm:gap-8">
       <RunGroup title="Overview" command="--summary">
         <div className={row}>
           <WeekPanel weeks={data.weeks} weekStreak={data.weekStreak} className="lg:w-2/3" />
@@ -63,9 +58,7 @@ export default function RunningSection({ running }: { running: Promise<RunningDa
         </div>
       </RunGroup>
 
-      <p className="text-xs text-[var(--terminal-text-dim)] text-right" suppressHydrationWarning>
-        synced {formatRelativeTime(data.fetchedAt)} · public activities only
-      </p>
-    </section>
+      <FeedFooter fetchedAt={data.fetchedAt} note="public activities only" href={data.profileUrl} icon={<SiStrava aria-hidden="true" />} label="view on Strava" />
+    </div>
   );
 }

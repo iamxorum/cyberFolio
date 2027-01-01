@@ -4,10 +4,9 @@ import { SiSteam } from 'react-icons/si';
 import { use, useState } from 'react';
 import type { GamingData, SteamGame } from '@/lib/steam';
 import { STAGGER_STEP_MS } from '@/lib/motion';
-import { formatRelativeTime } from '@/lib/format-time';
 import Reveal from '@/components/Reveal';
-import TypedText from '@/components/TypedText';
 import Bone from './Skeleton';
+import FeedFooter from './FeedFooter';
 
 const panel = 'border border-[var(--terminal-border)] rounded bg-[var(--terminal-surface)] p-4 sm:p-5';
 const label = 'text-xs sm:text-xs tracking-widest text-[var(--terminal-text-dim)]';
@@ -42,32 +41,9 @@ function GameRow({ game, hours }: { game: SteamGame; hours: number }) {
   );
 }
 
-export function SectionTitle({ profileUrl }: { profileUrl?: string }) {
-  return (
-    <div className="flex items-center justify-between gap-3 border-b border-[var(--terminal-border)] pb-3 sm:pb-4">
-      <h2 className="text-[var(--terminal-text)] text-base sm:text-lg font-bold flex items-center gap-2">
-        <span aria-hidden="true" className="material-symbols-outlined text-primary text-lg sm:text-xl">sports_esports</span>
-        <TypedText text="GAMING_LOG" />
-      </h2>
-      {profileUrl && (
-        <a
-          href={profileUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-1.5 text-xs sm:text-xs text-[var(--terminal-text-dim)] hover:text-primary transition-colors"
-        >
-          <SiSteam aria-hidden="true" className="text-sm" />
-          view on Steam
-        </a>
-      )}
-    </div>
-  );
-}
-
 export function GamingSkeleton() {
   return (
-    <section id="gaming" aria-busy="true" aria-label="Loading gaming data" className="flex flex-col gap-4 font-mono scroll-mt-20">
-      <SectionTitle />
+    <div role="status" aria-label="Loading gaming data" className="flex flex-col gap-4">
       <div className="flex flex-wrap gap-3 sm:gap-4">
         <div className={`${panel} flex-1 min-w-[220px] flex items-center gap-4`}>
           <Bone className="h-14 w-14 shrink-0" />
@@ -95,7 +71,7 @@ export function GamingSkeleton() {
           </div>
         ))}
       </div>
-    </section>
+    </div>
   );
 }
 
@@ -104,20 +80,15 @@ export default function GamingSection({ gaming }: { gaming: Promise<GamingData |
   const data = use(gaming);
   if (!data) {
     return (
-      <section id="gaming" className="flex flex-col gap-4 font-mono scroll-mt-20">
-        <SectionTitle />
-        <div className={`${panel} flex items-center gap-3 text-xs sm:text-sm text-[var(--terminal-text-muted)]`}>
-          <span aria-hidden="true" className="material-symbols-outlined text-[var(--terminal-text-dim)]">cloud_off</span>
-          STEAM_FEED_OFFLINE: game data is unavailable right now.
-        </div>
-      </section>
+      <div className={`${panel} flex items-center gap-3 text-xs sm:text-sm text-[var(--terminal-text-muted)]`}>
+        <span aria-hidden="true" className="material-symbols-outlined text-[var(--terminal-text-dim)]">cloud_off</span>
+        STEAM_FEED_OFFLINE: game data is unavailable right now.
+      </div>
     );
   }
 
   return (
-    <section id="gaming" className="flex flex-col gap-4 font-mono scroll-mt-20">
-      <SectionTitle profileUrl={data.profileUrl} />
-
+    <div className="flex flex-col gap-4">
       <div className="flex flex-wrap gap-3 sm:gap-4">
         <Reveal draw className={`${panel} flex-1 min-w-[220px] flex items-center gap-4`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -164,9 +135,7 @@ export default function GamingSection({ gaming }: { gaming: Promise<GamingData |
         </Reveal>
       </div>
 
-      <p className="text-xs text-[var(--terminal-text-dim)] text-right" suppressHydrationWarning>
-        synced {formatRelativeTime(data.fetchedAt)} · public profile only
-      </p>
-    </section>
+      <FeedFooter fetchedAt={data.fetchedAt} note="public profile only" href={data.profileUrl} icon={<SiSteam aria-hidden="true" />} label="view on Steam" />
+    </div>
   );
 }

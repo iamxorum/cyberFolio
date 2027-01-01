@@ -14,6 +14,15 @@ export interface Release {
 // Newest first. Add a release here when the version is bumped.
 export const releases: Release[] = [
   {
+    version: 'Unreleased',
+    date: '2027-01-01',
+    changes: [
+      'Life: the running log, gaming log and discography are now collapsible, each with a one-line summary in its bar. The first one starts open',
+      'Life: links such as /life#gaming open the section they point to',
+      'Life: on ultrawide screens, where the sections sit side by side, they stay open',
+    ],
+  },
+  {
     version: '1.7.6',
     date: '2027-01-01',
     changes: [

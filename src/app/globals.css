@@ -714,6 +714,19 @@ html.boot-done .animate-reveal {
   to { opacity: 1; }
 }
 
+/* Accordion: the row grows from 0 to the content's own height. `visibility` keeps closed content out of the tab
+   order and away from screen readers, and as part of the transition it only flips once the close has finished. */
+.accordion-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.25s var(--ease-out), visibility 0.25s;
+}
+.accordion-body[data-open='true'] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
 /* Running heatmap: cells fade in column by column once their panel is revealed. */
 .scroll-reveal:not(.is-visible) .heat-cell {
   opacity: 0 !important;

@@ -4,7 +4,6 @@ import { SiSpotify, SiSoundcloud, SiYoutube } from 'react-icons/si';
 import { MdContentCopy, MdCheck } from 'react-icons/md';
 import { discography, Track, Platform } from '../config/music.config';
 import Reveal from './Reveal';
-import TypedText from './TypedText';
 import { copyText } from '@/lib/copy-text';
 import { eventProps, track } from '@/lib/track';
 
@@ -68,15 +67,6 @@ export default function Discography() {
                 className="absolute top-0 right-0 w-[400px] h-[400px] opacity-10 blur-[120px] pointer-events-none transition-colors duration-300"
                 style={{ backgroundColor: activeColor }}
             />
-
-            <div className="flex justify-between items-center border-b border-[var(--terminal-border)] pb-4 mb-2 relative z-10">
-                <h2 className="text-xl font-bold tracking-tighter text-[var(--terminal-text)] flex items-center gap-2">
-                    <TypedText text="DISCOGRAPHY" />
-                </h2>
-                <div className="hidden sm:block text-xs text-[var(--terminal-text-muted)] uppercase tracking-[0.2em]">
-                    Active: <span style={{ color: activeColor }}>{activeTrack.platform}</span>
-                </div>
-            </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 relative z-10">
 

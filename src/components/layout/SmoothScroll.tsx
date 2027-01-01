@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import Lenis from 'lenis';
 import { prefersReducedMotion } from '@/lib/motion';
+import { ANCHOR_OFFSET, setActiveLenis } from '@/lib/smooth-scroll';
 
 // Inertial wheel scrolling for desktop. Touch devices keep their native momentum scroll,
 // and visitors who ask for reduced motion keep plain native scrolling.
@@ -14,9 +15,9 @@ export default function SmoothScroll() {
     const lenis = new Lenis({
       lerp: 0.09,
       wheelMultiplier: 0.9,
-      // Keep #anchor jumps clear of the sticky header and the About quick-nav bar.
-      anchors: { offset: -128 },
+      anchors: { offset: ANCHOR_OFFSET },
     });
+    setActiveLenis(lenis);
 
     let frame = requestAnimationFrame(function raf(time) {
       lenis.raf(time);
@@ -25,6 +26,7 @@ export default function SmoothScroll() {
 
     return () => {
       cancelAnimationFrame(frame);
+      setActiveLenis(null);
       lenis.destroy();
     };
   }, []);

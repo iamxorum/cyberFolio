@@ -2,6 +2,12 @@
 
 Generated from `src/lib/changelog.ts` by `npm run changelog`. Do not edit by hand.
 
+## Unreleased
+
+- Life: the running log, gaming log and discography are now collapsible, each with a one-line summary in its bar. The first one starts open
+- Life: links such as /life#gaming open the section they point to
+- Life: on ultrawide screens, where the sections sit side by side, they stay open
+
 ## 1.7.6 (2027-01-01)
 
 - Life: fixed the running log showing last year's totals under the new year. Year totals now count public runs only and follow the runner's time zone
