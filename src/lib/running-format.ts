@@ -31,3 +31,9 @@ export function formatDay(isoDay: string): string {
   const [, month, day] = isoDay.split('-');
   return `${day} ${MONTHS[Number(month) - 1]}`;
 }
+
+/** Like formatDay, with the year added once it is not the current one ("11 Oct '26"). */
+export function formatDayShort(isoDay: string, today: string): string {
+  const year = isoDay.slice(0, 4);
+  return year === today.slice(0, 4) ? formatDay(isoDay) : `${formatDay(isoDay)} '${year.slice(2)}`;
+}

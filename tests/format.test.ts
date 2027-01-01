@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { formatDate } from '../src/lib/format-date.ts';
 import { formatRelativeTime, isStale } from '../src/lib/format-time.ts';
-import { formatDay, formatDuration, formatHours, formatKm, formatPace } from '../src/lib/running-format.ts';
+import { formatDay, formatDayShort, formatDuration, formatHours, formatKm, formatPace } from '../src/lib/running-format.ts';
 import { sectionTime } from '../src/lib/section-time.ts';
 
 const ago = (ms: number) => new Date(Date.now() - ms).toISOString();
@@ -36,6 +36,8 @@ test('running formats', () => {
   assert.equal(formatPace(1800, 0), '--');
   assert.equal(formatKm(1234.56), '1,234.6');
   assert.equal(formatDay('2026-09-05'), '05 Sep');
+  assert.equal(formatDayShort('2027-01-01', '2027-01-02'), '01 Jan');
+  assert.equal(formatDayShort('2026-12-31', '2027-01-01'), "31 Dec '26");
 });
 
 test('sectionTime rounds to minutes with a floor label', () => {
