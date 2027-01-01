@@ -1,4 +1,4 @@
-import type { RoutePath } from '@/lib/strava';
+import type { RoutePath } from '@/lib/route-path';
 
 /**
  * The shape of a run, drawn like a glowing trace. The real start and end are trimmed off for privacy,

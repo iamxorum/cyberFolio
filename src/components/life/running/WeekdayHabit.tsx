@@ -1,4 +1,4 @@
-import type { RunDay } from '@/lib/strava';
+import type { RunDay } from '@/lib/running-stats';
 import { STAGGER_STEP_MS } from '@/lib/motion';
 import Reveal from '@/components/Reveal';
 

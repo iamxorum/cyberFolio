@@ -3,7 +3,8 @@
 import { Suspense } from 'react';
 import PageShell from '@/components/layout/PageShell';
 import Discography from '@/components/Discography';
-import RunningSection, { RunningSkeleton } from '@/components/life/RunningSection';
+import RunningSection from '@/components/life/running/RunningSection';
+import RunningSkeleton from '@/components/life/running/RunningSkeleton';
 import GamingSection, { GamingSkeleton } from '@/components/life/GamingSection';
 import HobbiesSection from '@/components/about/HobbiesSection';
 import { features } from '@/config';

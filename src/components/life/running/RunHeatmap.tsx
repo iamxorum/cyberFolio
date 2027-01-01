@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
-import type { RunDay } from '@/lib/strava';
+import type { RunDay } from '@/lib/running-stats';
 import { formatDay, formatKm } from '@/lib/running-format';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -12,7 +12,7 @@ const LEVEL_OPACITY = [0, 0.3, 0.5, 0.75, 1];
 // Relative to the biggest day in the window, so the scale fits however far this runner goes.
 const levelFor = (km: number, max: number) => (km <= 0 ? 0 : Math.min(4, Math.ceil((km / max) * 4)));
 
-export default function RunHeatmap({ days, weekStreak, activeDays }: { days: RunDay[]; weekStreak: number; activeDays: number }) {
+export default function RunHeatmap({ days, activeDays }: { days: RunDay[]; activeDays: number }) {
   const [active, setActive] = useState<number | null>(null);
   const [tipPos, setTipPos] = useState({ left: 0, top: 0 });
   const figure = useRef<HTMLElement>(null);
@@ -55,8 +55,8 @@ export default function RunHeatmap({ days, weekStreak, activeDays }: { days: Run
   return (
     <figure ref={figure} className="relative flex flex-col gap-3">
       <figcaption className="flex items-baseline justify-between gap-2 text-xs sm:text-xs tracking-widest text-[var(--terminal-text-dim)]">
-        <span>LAST 52 WEEKS · {activeDays} ACTIVE DAYS</span>
-        <span className="text-[var(--terminal-text-muted)]">{formatKm(total, 0)} km · {weekStreak}-week streak</span>
+        <span>{activeDays} ACTIVE {activeDays === 1 ? 'DAY' : 'DAYS'}</span>
+        <span className="text-[var(--terminal-text-muted)]">{formatKm(total, 0)} km</span>
       </figcaption>
 
       <div className="flex gap-2">
