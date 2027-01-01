@@ -1,6 +1,6 @@
 {
   "name": "cyberfolio",
-  "version": "1.7.5",
+  "version": "1.7.6",
   "private": true,
   "scripts": {
     "icons": "node scripts/subset-icon-font.mjs",

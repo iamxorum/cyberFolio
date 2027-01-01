@@ -2,6 +2,13 @@
 
 Generated from `src/lib/changelog.ts` by `npm run changelog`. Do not edit by hand.
 
+## 1.7.6 (2027-01-01)
+
+- Life: fixed the running log showing last year's totals under the new year. Year totals now count public runs only and follow the runner's time zone
+- Life: the running log is grouped into Overview, Runs and Last 52 weeks, with each stat shown once
+- Life: added last year's totals, the dates of the current week, and the year on runs and records from earlier years
+- Life: running data more than a day out of date is refreshed before it is shown
+
 ## 1.7.5 (2026-12-07)
 
 - About: the profile card age is now a live UPTIME clock down to the millisecond (T+25y 120d 14h03m27s.482), which decrypts in after the boot screen
