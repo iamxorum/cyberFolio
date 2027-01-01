@@ -30,11 +30,15 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      # Image names must be lowercase, and the repository name is not.
+      - name: Set the image name
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
+
       - name: Build and push
         uses: docker/build-push-action@v7
         with:
           context: .
           push: true
           tags: |
-            ghcr.io/${{ github.repository }}:demo
-            ghcr.io/${{ github.repository }}:${{ github.ref_name }}-demo
+            ${{ env.IMAGE }}:demo
+            ${{ env.IMAGE }}:${{ github.ref_name }}-demo
