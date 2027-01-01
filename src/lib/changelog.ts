@@ -14,6 +14,16 @@ export interface Release {
 // Newest first. Add a release here when the version is bumped.
 export const releases: Release[] = [
   {
+    version: '1.7.6',
+    date: '2027-01-01',
+    changes: [
+      'Life: fixed the running log showing last year\'s totals under the new year. Year totals now count public runs only and follow the runner\'s time zone',
+      'Life: the running log is grouped into Overview, Runs and Last 52 weeks, with each stat shown once',
+      'Life: added last year\'s totals, the dates of the current week, and the year on runs and records from earlier years',
+      'Life: running data more than a day out of date is refreshed before it is shown',
+    ],
+  },
+  {
     version: '1.7.5',
     date: '2026-12-07',
     changes: [
